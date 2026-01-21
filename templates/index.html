@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Book Recommender - Discover Your Next Read</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- HEADER / HERO -->
+<header class="hero">
+    <div class="hero-content">
+        <h1>Discover Your Next Read</h1>
+        <p>Find books that match your interests instantly</p>
+    </div>
+</header>
+
+<!-- MAIN CONTAINER -->
+<main class="container">
+    
+    <!-- SEARCH SECTION -->
+    <section class="search-section">
+        <div class="search-box">
+            <input
+                type="text"
+                id="search-input"
+                placeholder="What kind of books are you looking for? (e.g., fantasy, romance, mystery...)"
+                autocomplete="off"
+            />
+            <button id="search-btn" class="btn-primary">Search</button>
+        </div>
+    </section>
+
+    <!-- LOADING STATE -->
+    <div id="loading" class="loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>Finding perfect matches...</p>
+    </div>
+
+    <!-- RESULTS SECTION -->
+    <section id="results-section" class="results-section" style="display: none;">
+        <div class="results-header">
+            <h2>Recommended Books</h2>
+            <p id="results-query" class="query-text"></p>
+        </div>
+        
+        <div id="books-grid" class="books-grid">
+            <!-- Book cards will be inserted here -->
+        </div>
+    </section>
+
+    <!-- EMPTY STATE -->
+    <div id="empty-state" class="empty-state" style="display: none;">
+        <div class="empty-icon">📖</div>
+        <h3>No books found</h3>
+        <p>Try a different search term</p>
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>Made with 📚 & 💙 by Bookly Utkarsh Tripathi</p>
+    <p>&copy; © 2025 Bookly. All rights reserved.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
